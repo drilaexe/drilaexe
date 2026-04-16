@@ -1,6 +1,6 @@
 # 💫 About Me:
 - 👋 Hi, I’m @drilonsylaa
-- 🔭 I’m currently working on Laravel 
+- 🔭 I’m currently working as Software Engineer
 - 📫 How to reach me drilonsyla123@gmail.com
 - 
 # 📊 GitHub Stats:
