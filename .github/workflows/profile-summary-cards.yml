@@ -1,0 +1,29 @@
+# Builds the profile summary cards (contribution timeline, repos and commits per
+# language, stats, commits by time of day) into profile-summary-card-output/ on
+# the default branch. Runs daily, on changes to this file, and by hand from the Actions tab.
+name: Profile summary cards
+
+on:
+  # Also once when this file changes, so the cards exist right after setup.
+  push:
+    branches: [main]
+    paths: [".github/workflows/profile-summary-cards.yml"]
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          # Commits by time of day, in your time zone.
+          UTC_OFFSET: 1
